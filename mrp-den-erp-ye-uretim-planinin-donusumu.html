@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MRP’den ERP’ye: Bir üretim planının dönüşümü | SYNESA Engineering</title><meta name="description" content="Bir fabrikanın malzeme hesabı, nasıl bütün şirketin ortak kaydına dönüştü?"><link rel="canonical" href="https://synesaengineering.github.io/mrp-den-erp-ye-uretim-planinin-donusumu">
+<meta property="og:site_name" content="SYNESA Engineering"><meta property="og:type" content="article"><meta property="og:title" content="MRP’den ERP’ye: Bir üretim planının dönüşümü | SYNESA Engineering"><meta property="og:description" content="Bir fabrikanın malzeme hesabı, nasıl bütün şirketin ortak kaydına dönüştü?"><meta property="og:image" content="https://synesaengineering.github.io/assets/og-mrp-erp.png"><meta property="og:locale" content="tr_TR"><meta property="og:url" content="https://synesaengineering.github.io/mrp-den-erp-ye-uretim-planinin-donusumu"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="assets/site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "MRP’den ERP’ye: Bir üretim planının dönüşümü", "description": "Bir fabrikanın malzeme hesabı, nasıl bütün şirketin ortak kaydına dönüştü?", "datePublished": "2026-12-22", "inLanguage": "tr", "author": {"@type": "Organization", "name": "SYNESA Engineering"}, "publisher": {"@type": "Organization", "name": "SYNESA Engineering"}, "image": "https://synesaengineering.github.io/assets/og-mrp-erp.png"}</script></head><body>
+<header><div class="header-inner"><a class="brand" href="index.html" aria-label="SYNESA ana sayfa"><img src="assets/logo.svg" alt="SYNESA Engineering" width="200" height="60"></a><button class="menu" aria-expanded="false" aria-controls="nav">Menü</button><nav id="nav" aria-label="Ana menü"><a href="index.html">Ana sayfa</a><a href="dosyalar.html">Dosyalar</a><a href="hakkimizda.html">Hakkımızda</a></nav><a class="search-toggle" href="dosyalar.html#ara" aria-label="İçerik ara"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5"/><path d="M11.5 11.5L16 16"/></svg><span>Ara</span></a></div></header>
+<main id="main"><article class="article"><a class="back" href="dosyalar.html">Tüm dosyalara dön</a><div class="kicker">Üretim sistemleri</div><h1>MRP’den ERP’ye: Bir üretim planının dönüşümü</h1><p class="lead">Bir fabrikanın malzeme hesabı, nasıl bütün şirketin ortak kaydına dönüştü?</p><div class="byline"><img src="assets/icon.svg" alt=""> SYNESA Engineering <span>·</span> 22 Aralık 2026 <span>·</span> 4 dk okuma</div><figure class="article-photo"><img src="assets/kapak-mrp-erp.jpg" alt="Sipariş belgesi, stok, üretim makinesi, depo ve kamyon arasında bağlantılar, illüstrasyon"><figcaption>Kapak: Bir siparişin fabrikadaki yolu. Temsili illüstrasyon, SYNESA.</figcaption></figure><div class="reader"><p>Bir müşteri fabrikadan yüz adet ürün istediğinde, satışçı için mesele bir sipariştir. Planlamacı için aynı sayı yüzlerce parçanın, teslim tarihinin, makine saatinin ve satın alma kararının başlangıcıdır. Finans ise aynı işin maliyetini ve ödeme takvimini görmek ister.</p>
+<p>Üç farklı soru, tek bir sipariş. MRP'den ERP'ye uzanan hikâye, bu soruların zamanla aynı masaya oturmasının hikâyesidir.</p>
+<h2>Önce malzeme</h2>
+<p>Son ürüne olan talep dışarıdan, müşteriden ya da pazardan gelir. Buna <strong>bağımsız talep</strong> denir. Ürünün içindeki parçaların ihtiyacını ise ayrıca tahmin etmeye gerek yoktur; o miktar üretim planından ve ürün ağacından hesaplanır. Buna da <strong>bağımlı talep</strong> denir. <a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/resources/mit2_854f16_matrialrequire">MIT OpenCourseWare, Gershwin</a></p>
+<p>Bir örnekle bakalım. Ürünün her birinde iki bağlantı parçası olsun ve yüz ürün isteniyor olsun:</p>
+<figure class="net"><div class="bars"><div><span>Brüt ihtiyaç<small>100 ürün × 2 parça</small></span><i style="width:100%"></i><b>200</b></div><div><span>Kullanılabilir stok</span><i class="m" style="width:20%"></i><b>−40</b></div><div><span>Yoldaki sipariş</span><i class="m" style="width:15%"></i><b>−30</b></div><div class="t"><span>Net ihtiyaç</span><i class="g" style="width:65%"></i><b>130</b></div></div><figcaption>Net ihtiyaç hesabı. Rakamlar örnek için seçildi. SYNESA çizimi.</figcaption></figure>
+<p>130, siparişin son hâli olmayabilir. Güvenlik stoku, parti büyüklüğü, fire ya da başka bir işe ayrılmış stok bu sayıyı değiştirir. Bir de zaman var: Parçanın temini bir hafta sürüyorsa sipariş, ihtiyaç tarihinden en az bir hafta önce açılmalıdır.</p>
+<p>MRP (<em>Material Requirements Planning</em>) bu iki hesabı, miktarı ve zamanı, ürün ağacının her seviyesinde tekrarlar. Sorduğu soru nettir: <strong>Hangi malzemeden, ne kadar, ne zaman?</strong></p>
+<h3>Hesap neden bilgisayarı bekledi?</h3>
+<p>Hesabın mantığı basit, hacmi değil. Binlerce parçası olan bir fabrikada bunu her hafta elle yenilemek gerçekçi değildi. Joseph Orlicky, 1960'lardan önce MRP'nin önündeki başlıca engelin veri işleme ve hesaplama kapasitesi olduğunu yazar. <a target="_blank" rel="noopener noreferrer" href="https://core.ac.uk/download/296177114.pdf">Wilson, 2016, Orlicky 1975 aktarımıyla</a></p>
+<p>Yöntem tek bir masada doğmadı. George Plossl, 1966'da bir APICS konferansında Orlicky ve Oliver Wight ile buluştuğunda üçünün de MRP üzerinde çalıştığını anlatır. APICS'in 1970'lerin başındaki "MRP seferberliği" yöntemi yaydı, Orlicky'nin 1975 tarihli kitabı da ona ortak bir dil verdi. <a target="_blank" rel="noopener noreferrer" href="https://www.scielo.br/j/gp/a/Tf9H5Pff88mcNrrcStc3bPD/?lang=pt">Laurindo ve Mesquita, 2000</a> Tarihçi James Wilson ise fikrin köklerini daha geriye, Frederick Taylor'ın planlama ofisine kadar götürür.</p>
+<h2>Malzeme hazır, tezgâh dolu</h2>
+<p>Bütün parçalar zamanında gelmiş olsun. Ürünü yapacak tezgâh doluysa, kalıp başka bir işteyse ya da vardiyada yeterli kişi yoksa plan yine gerçekleşmez. MRP malzemeyi doğru hesaplar, ama tek başına "bunu yapmaya gücümüz var mı?" sorusuna cevap vermez.</p>
+<figure class="scene"><div><img src="assets/depo_raf.webp" alt="" loading="lazy"><b>Malzeme hazır</b></div><div><img src="assets/stok_koli.webp" alt="" loading="lazy"><b>Sırada bekliyor</b></div><div><img src="assets/uretim_makine.webp" alt="" loading="lazy"><b>Tezgâh dolu</b></div><figcaption>MRP ilk kutuyu hesaplar. Üçüncü kutu, kapasitenin sorusudur. Temsili illüstrasyon, SYNESA.</figcaption></figure>
+<p><strong>Kapalı çevrim MRP</strong> bu boşluğu kapatmaya çalışır. Rotaları ve iş merkezlerinin kapasitesini hesaba katar, sahada olanı plana geri taşır. Plan kapasiteyi aşıyorsa yeniden kurulur. Tek yönlü bir liste, böylece bir döngüye dönüşür.</p>
+<h2>MRP II: Fabrikanın bütün kaynakları</h2>
+<p>MRP II'deki kısaltma aynı görünür ama kelimeler değişmiştir: <em>Manufacturing Resource Planning</em>, yani üretim kaynakları planlaması. Wight 1981 tarihli kitabında bu çerçeveyi anlatır. Kapsam malzemenin ötesine geçer; iş gücü, bütçe, atölye kontrolü ile satış ve operasyon planlaması aynı döngüye girer. <a target="_blank" rel="noopener noreferrer" href="https://www.scielo.br/j/gp/a/Tf9H5Pff88mcNrrcStc3bPD/?lang=pt">Laurindo ve Mesquita, 2000</a></p>
+<p>Soru artık yalnızca "130 parçayı nereden bulacağız?" değildir. O parçalar hangi tezgâhta işlenecek, süre yetiyor mu, bu plan kasadan ne kadar para çıkaracak?</p>
+<h2>ERP: Karar fabrikanın kapısından çıkar</h2>
+<p>Satış, satın alma, stok, üretim ve muhasebe ayrı defter tuttuğunda aynı siparişin üç farklı teslim tarihi olabilir. Kimse yalan söylemiyordur. Herkes kendi kaydına bakıyordur.</p>
+<p>ERP (<em>Enterprise Resource Planning</em>) 1990'ların başında bu soruna kurum ölçeğinde bir cevap olarak ortaya çıktı ve üretim planlamasını muhasebe, finans, satış ve insan kaynaklarıyla aynı yapıya bağladı. Sipariş miktarı değiştiğinde malzeme ihtiyacı, satın alma önerisi, stok ve maliyet de aynı kayıttan beslenir.</p>
+<figure class="scene four"><div><img src="assets/fatura_belge.webp" alt="" loading="lazy"><b>Satış ve finans</b></div><div><img src="assets/satinalma_gelen.webp" alt="" loading="lazy"><b>Satın alma</b></div><div><img src="assets/uretim_makine.webp" alt="" loading="lazy"><b>Üretim</b></div><div><img src="assets/sevkiyat_kamyon.webp" alt="" loading="lazy"><b>Sevkiyat</b></div><p>Tek sipariş, tek kayıt</p><figcaption>ERP’nin bağladığı işler. Temsili illüstrasyon, SYNESA.</figcaption></figure>
+<figure class="scope"><div class="s1"><b>ERP</b><span>Satış, satın alma, finans, insan kaynakları</span><div class="s2"><b>MRP II</b><span>İş gücü, bütçe, atölye kontrolü</span><div class="s3"><b>Kapalı çevrim MRP</b><span>Kapasite ve geri bildirim</span><div class="s4"><b>MRP</b><span>Malzeme, miktar, zaman</span></div></div></div></div><figcaption>Kapsam içten dışa büyür, çekirdekteki hesap yerinde kalır. SYNESA çizimi.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Katman</th>
+<th>Temel soru</th>
+<th>Ne ekledi?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MRP</strong></td>
+<td>Hangi malzeme, ne kadar, ne zaman?</td>
+<td>Ürün ağacı, stok ve temin süresi</td>
+</tr>
+<tr>
+<td><strong>Kapalı çevrim MRP</strong></td>
+<td>Bu planı yapmaya gücümüz var mı?</td>
+<td>Kapasite ve sahadan geri bildirim</td>
+</tr>
+<tr>
+<td><strong>MRP II</strong></td>
+<td>Bütün üretim kaynakları uyumlu mu?</td>
+<td>İş gücü, bütçe ve parasal plan</td>
+</tr>
+<tr>
+<td><strong>ERP</strong></td>
+<td>Kurum aynı kayda mı bakıyor?</td>
+<td>Satış, satın alma, finans ve ortak veri</td>
+</tr>
+</tbody>
+</table></div>
+<p>Katmanlar birbirini silmedi. Bugünkü ERP sistemlerinin içinde MRP hesabı hâlâ çalışır.</p>
+<h2>Gerçek test, ekranda değil</h2>
+<p>Bütün modülleri kurulu bir ERP bile yanlış ürün ağacıyla yanlış malzeme sipariş eder. Sistemdeki reçete parça başına 4 kilogram diyor, üretim gerçekte 4,5 kilogram harcıyorsa hesap kusursuz, sonuç yanlıştır. Üstelik hata tek bir yerde kalmaz: stoka, satın almaya ve maliyete de geçer.</p>
+<p>Bir işletmede bütünleşmeyi sınamanın basit bir yolu var. Tek bir sipariş seçin ve satışa, planlamaya, depoya, muhasebeye aynı üç şeyi sorun: <strong>Miktar kaç, tarih ne, ürün kodu hangisi?</strong> Dört bölümden aynı cevabın gelmesi her şeyin doğru olduğunu kanıtlamaz, ama iyi bir işarettir. Farklı cevaplar geliyorsa sorunu yeni bir modülden önce ortak kayıtlarda aramak gerekir.</p>
+<p>MRP'den ERP'ye asıl büyüyen şey yazılım değil, <strong>birbirine bağlı kararların sayısı</strong> oldu.</p>
+<section class="sources"><h3>Kaynakça</h3>
+<ul>
+<li>Gershwin, S. B. (2016). <em>Material Requirements Planning</em>. MIT OpenCourseWare, 2.854 Introduction to Manufacturing Systems.</li>
+<li>Orlicky, J. (1975). <em>Material Requirements Planning: The New Way of Life in Production and Inventory Management</em>. McGraw-Hill. (Aktaran: Wilson, 2016.)</li>
+<li>Laurindo, F. J. B. ve Mesquita, M. A. (2000). "Material Requirements Planning: 25 anos de história". <em>Gestão &amp; Produção</em>. (Plossl 1994, Orlicky 1975 ve Wight 1981 aktarımıyla.)</li>
+<li>Wilson, J. M. (2016). "The origin of materials requirements planning in Frederick W. Taylor's planning office". <em>International Journal of Production Research</em>. DOI: 10.1080/00207543.2015.1092616.</li>
+</ul></section></div><div class="related"><h3>Diğer dosyalar</h3><a href="cibali-tutun-fabrikasi.html">Cibali: Bir fabrikanın üretim düzeni ve ikinci hayatı</a><a href="jacquard-desen-nasil-komuta-donustu.html">Jacquard: Bir desen nasıl komuta dönüştü?</a><a href="cnc-makine-komutu-nasil-uretime-donustu.html">CNC: Makine komutu nasıl üretime dönüştü?</a></div></article></main>
+<footer><div class="footer-inner"><div><img class="footer-logo" src="assets/logo-footer.svg" alt="SYNESA Engineering" width="200" height="60"><p>Üretimi, teknolojiyi ve emeği anlamak.</p></div><div class="footer-links"><a href="dosyalar.html">Tüm dosyalar</a><a href="hakkimizda.html">Yayın yaklaşımımız</a><a href="https://www.instagram.com/synesaengineering/" target="_blank" rel="noopener me">Instagram</a><a href="https://www.youtube.com/@SynesaEngineering" target="_blank" rel="noopener me">YouTube</a><a href="https://www.facebook.com/synesaengineering/" target="_blank" rel="noopener me">Facebook</a></div><p class="copy">© 2026 SYNESA Engineering</p></div></footer><script src="assets/site.js"></script></body></html>
