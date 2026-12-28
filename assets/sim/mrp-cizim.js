@@ -1,0 +1,23 @@
+import{planla,AGAC}from'./mrp.js';
+const f=x=>x.toLocaleString('tr-TR'),H=10,k=document.querySelector('[data-mrp]');
+const S=[['siparis','Sipariş edilen ürün',20,300,10,100,v=>f(v)+' adet'],['teslim','Teslim haftası',4,H,1,8,v=>v+'. hafta'],['stok','Depodaki bağlantı parçası',0,300,10,40,v=>f(v)+' adet'],['yolda','Yoldaki bağlantı parçası',0,100,10,AGAC.yolda,v=>f(v)+' adet'],['celikStok','Depodaki çelik',0,200,4,AGAC.celikStok,v=>f(v)+' kg'],['celikSure','Çeliğin temin süresi',1,6,1,2,v=>v+' hafta']];
+if(k){k.className='mrp';
+k.innerHTML=`<div class="mrp-ayar">${S.map(([i,ad,a,b,s,v])=>`<div><label for="mrp-${i}">${ad}</label><output for="mrp-${i}"></output><input id="mrp-${i}" type="range" min="${a}" max="${b}" step="${s}" value="${v}"></div>`).join('')}</div>
+<div class="mrp-plan"><div class="mrp-hafta" aria-hidden="true"><span>Hafta (1 = bugün)</span><div>${Array.from({length:H},(_,i)=>`<i>${i+1}</i>`).join('')}</div></div>${[['montaj','Ürün','0. seviye'],['parca','Bağlantı parçası',`1. seviye, her üründe ${AGAC.parca} adet`],['celik','Çelik',`1. seviye, her üründe ${f(AGAC.celikKg)} kg`]].map(([i,ad,alt])=>`<div class="mrp-satir" data-s="${i}"><div><b>${ad}</b>${alt?`<em>${alt}</em>`:''}<span></span></div><div class="mrp-ray"><i></i><u></u></div></div>`).join('')}</div>
+<p class="mrp-sonuc" aria-live="polite"></p>
+<div class="mrp-dugme" role="group" aria-label="Görünüm"><button type="button" aria-pressed="true">MRP hesabı</button><button type="button" aria-pressed="false">ERP: bu sipariş kime dokunur?</button></div>
+<dl class="mrp-erp" hidden></dl>`;
+const g=()=>Object.fromEntries(S.map(([i])=>[i,+k.querySelector('#mrp-'+i).value])),[bm,be]=k.querySelectorAll('.mrp-dugme button'),dl=k.querySelector('dl');let onceki=[];
+const ciz=()=>{const q=g(),p=planla(q);
+ for(const[i,,a,b,,,yaz]of S){const e=k.querySelector('#mrp-'+i),t=yaz(+e.value);e.previousElementSibling.textContent=t;e.setAttribute('aria-valuetext',t)}
+ const satir=(ad,x,hesap,is)=>{const r=k.querySelector(`[data-s=${ad}]`),c=r.querySelector('i'),u=r.querySelector('u'),b=Math.max(1,x.bas),gec=x.net>0&&x.bas<1,w=Math.max(0,x.bit-b);
+  r.querySelector('span').innerHTML=hesap;c.style.left=(b-1)/H*100+'%';c.style.width=(x.net>0?Math.max(w,.12):0)/H*100+'%';c.classList.toggle('gec',gec);
+  u.textContent=x.net>0?(gec?'Geç kaldı':`${x.bas}. hafta ${is}`):'Sipariş gerekmez';const son=x.net>0?b-1+Math.max(w,.12):0,yer=H-son>=3.6?'sag':b-1>=3.6?'sol':'ic';u.style.left=yer==='sag'?son/H*100+'%':yer==='ic'?(b-1)/H*100+'%':'auto';u.style.right=yer==='sol'?(H-b+1)/H*100+'%':'';u.classList.toggle('ic',yer==='ic')};
+ satir('montaj',p.montaj,`<strong>${f(q.siparis)} adet montaj</strong>`,'montaj');
+ const kalem=(ad,x,birim,elde,b)=>satir(ad,x,`Gereken ${f(q.siparis)} × ${f(birim)} = ${f(x.brut)} ${b}<br>${elde}<br>`+(x.net?`<strong>Alınacak ${f(x.net)} ${b}</strong>`:`<strong>Yetiyor</strong>, ${f(x.kalan)} ${b} kalır`),'sipariş');
+ kalem('parca',p.parca,AGAC.parca,`Depoda ${f(q.stok)}, yolda ${f(q.yolda)}`,'adet');kalem('celik',p.celik,AGAC.celikKg,`Depoda ${f(q.celikStok)} kg`,'kg');
+ const al=[[p.parca,`${f(p.parca.net)} bağlantı parçası`],[p.celik,`${f(p.celik.net)} kg çelik`]].filter(([x])=>x.net),ilkler=al.filter(([x])=>x.bas===p.ilk).map(x=>x[1]).join(' ve ');
+ k.querySelector('.mrp-sonuc').innerHTML=!al.length?`Parça da çelik de yetiyor. Sipariş açılmaz, montaj <b>${p.montaj.bas}. haftada</b> başlar.`:p.gecikme?`<b>Bu tarih tutmaz.</b> ${ilkler[0].toUpperCase()+ilkler.slice(1)} siparişi ${p.gecikme} hafta önce verilmeliydi. Bugün sipariş verilse en erken teslim <b>${p.enErken}. hafta</b>.`:`Müşteri ${q.teslim}. haftayı bekliyor. Yetişmek için ${ilkler} siparişi <b>en geç ${p.ilk}. haftada</b> açılmalı.`;
+ const alim=al.map(([x,t])=>`${t} (${x.bas<1?'hemen':x.bas+'. hafta'})`).join(', '),e=[['Satış',`${f(q.siparis)} ürün, ${p.gecikme?`en erken ${p.enErken}. haftaya söz verebilir`:`${q.teslim}. haftaya söz verilir`}`],['Satın alma',al.length?alim:'Sipariş açmaz'],['Depo',`${f(Math.min(q.stok,p.parca.brut))} parça ve ${f(Math.min(q.celikStok,p.celik.brut))} kg çeliği bu işe ayırır`],['Üretim',p.gecikme?`${f(q.siparis)} ürünün montajı malzemeyi bekler`:`${p.montaj.bas}. haftada ${f(q.siparis)} ürün montajı`],['Finans',al.length?`${al.map(x=>x[1]).join(' ve ')} için ödemeyi planlar`:'Yeni satın alma yok']];
+ dl.innerHTML=e.map(([a,t],i)=>`<div${onceki[i]&&onceki[i]!==t?' class="yeni"':''}><dt>${a}</dt><dd>${t}</dd></div>`).join('');onceki=e.map(x=>x[1])};
+k.addEventListener('input',ciz);const sec=x=>{bm.setAttribute('aria-pressed',!x);be.setAttribute('aria-pressed',x);dl.hidden=!x};bm.onclick=()=>sec(false);be.onclick=()=>sec(true);ciz()}
